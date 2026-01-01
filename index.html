@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FF Sensitivity Generator WORLDWIDE 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:#fff;
+}
+.container{max-width:440px;margin:20px auto;padding:15px;}
+h1{text-align:center;color:#38bdf8;}
+.card{
+    background:#020617;
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 0 22px rgba(56,189,248,.45);
+}
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+}
+input,select{
+    background:#020617;
+    color:#fff;
+    border:1px solid #38bdf8;
+}
+button{
+    background:#38bdf8;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+}
+button.copy{background:#22c55e;}
+.result{margin-top:15px;line-height:1.7;font-size:15px;}
+.badge{
+    display:inline-block;
+    background:#16a34a;
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.footer{text-align:center;font-size:12px;opacity:.7;margin-top:10px;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🔥 FF SENSITIVITY 2026</h1>
+
+<div class="card">
+<div class="badge">All Phones • 0–200 System • Stable 2026</div>
+
+<input id="model" placeholder="Enter phone model (any brand)">
+
+<select id="hs">
+    <option value="80">Headshot 80%</option>
+    <option value="85">Headshot 85%</option>
+    <option value="90">Headshot 90%</option>
+    <option value="93">Headshot 93%</option>
+    <option value="97">Headshot 97% PRO</option>
+</select>
+
+<select id="aim">
+    <option value="100">Aim 100%</option>
+    <option value="95">Aim 95%</option>
+    <option value="87">Aim 87%</option>
+</select>
+
+<select id="recoil">
+    <option value="0">Recoil 0%</option>
+    <option value="2">Recoil 2%</option>
+    <option value="5">Recoil 5%</option>
+</select>
+
+<select id="fire">
+    <option value="45">Fire Button 45%</option>
+    <option value="48">Fire Button 48%</option>
+    <option value="50">Fire Button 50%</option>
+    <option value="52">Fire Button 52% PRO</option>
+    <option value="55">Fire Button 55% MAX</option>
+</select>
+
+<button onclick="generate()">GENERATE 2026</button>
+
+<div class="result" id="out"></div>
+<button class="copy" onclick="copyText()">COPY SETTINGS</button>
+</div>
+
+<div class="footer">© FF Sensitivity Generator • WORLDWIDE 2026</div>
+</div>
+
+<script>
+function rand(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function clamp(v){
+    return Math.max(0,Math.min(200,v));
+}
+
+function deviceLevel(name){
+    name=name.toLowerCase();
+    if(name.includes("iphone")||name.includes("pro")||name.includes("ultra")||name.includes("s24")||name.includes("16"))
+        return "high";
+    if(name.includes("note")||name.includes("a")||name.includes("s21")||name.includes("s22"))
+        return "mid";
+    return "low";
+}
+
+function generate(){
+    let model=document.getElementById("model").value||"Unknown Device";
+    let hs=+document.getElementById("hs").value;
+    let aim=+document.getElementById("aim").value;
+    let recoil=+document.getElementById("recoil").value;
+    let fire=document.getElementById("fire").value;
+
+    let level=deviceLevel(model);
+
+    let base={
+        general:110,
+        red:105,
+        x2:95,
+        x4:85,
+        awm:55,
+        look:130
+    };
+
+    if(level==="high"){
+        base.general+=20; base.red+=20; base.x2+=15; base.x4+=15; base.look+=15;
+    }
+    if(level==="mid"){
+        base.general+=10; base.red+=10;
+    }
+
+    let hsBoost=(hs-80)*1.2;
+    let aimBoost=(aim===100?15:aim===95?8:0);
+    let recoilCut=(recoil===0?0:recoil===2?6:12);
+
+    let g=clamp(base.general+hsBoost+aimBoost-recoilCut+rand(-5,5));
+    let r=clamp(base.red+hsBoost+aimBoost-recoilCut+rand(-5,5));
+    let x2=clamp(base.x2+hsBoost-recoilCut+rand(-6,6));
+    let x4=clamp(base.x4+hsBoost-recoilCut+rand(-6,6));
+    let awm=clamp(base.awm+hsBoost/2+rand(-4,4));
+    let look=clamp(base.look+hsBoost);
+
+    window.finalText=
+        "DEVICE: "+model+
+        "\nGeneral: "+g+
+        "\nRed Dot: "+r+
+        "\n2x Scope: "+x2+
+        "\n4x Scope: "+x4+
+        "\nAWM Scope: "+awm+
+        "\nFree Look: "+look+
+        "\nFire Button: "+fire+"%";
+
+    document.getElementById("out").innerHTML=
+        "<b>Device:</b> "+model+"<br><br>"+
+        "General: <b>"+g+"</b><br>"+
+        "Red Dot: <b>"+r+"</b><br>"+
+        "2x Scope: <b>"+x2+"</b><br>"+
+        "4x Scope: <b>"+x4+"</b><br>"+
+        "AWM Scope: <b>"+awm+"</b><br>"+
+        "Free Look: <b>"+look+"</b><br>"+
+        "Fire Button: <b>"+fire+"%</b>";
+}
+
+function copyText(){
+    navigator.clipboard.writeText(window.finalText);
+    alert("Copied!");
+}
+</script>
+
+</body>
+</html>
